@@ -1,0 +1,116 @@
+@font-face { font-family: "Pixelify Sans"; src: url(fonts/pixelify-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Rubik; src: url(fonts/rubik.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* Colours come from the portrait: tools/make_portrait.py */
+:root {
+  color-scheme: dark;
+  --night: #160f2b;
+  --ground: #1e1233;
+  --cream: #fcebc4;
+  --tan: #f4bf63;
+  --tan-shadow: #cf8f3e;
+  --hide: #76391a;
+  --outline: #2b140c;
+  --coral: #ec8250;
+  --px: 4px;
+  --gutter: max(16px, 4vw);
+  --display: "Pixelify Sans", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--cream);
+  font: 17px/1.6 Rubik, system-ui, sans-serif;
+}
+
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+a:focus-visible { outline: var(--px) solid var(--night); outline-offset: calc(-2 * var(--px)); }
+
+/* Ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-inline: var(--gutter);
+  background: var(--tan);
+  border-bottom: var(--px) solid var(--outline);
+  box-shadow: inset 0 calc(-1 * var(--px)) var(--tan-shadow);
+  font-family: var(--display);
+  font-weight: 600;
+}
+.ribbon a { color: var(--outline); text-decoration: none; display: flex; align-items: center; }
+.brand { gap: 12px; padding-block: 8px 12px; font-size: 24px; line-height: 1.1; }
+.brand img { flex: none; border: var(--px) solid var(--outline); }
+.ribbon nav { display: flex; overflow-x: auto; }
+.ribbon nav a { flex: none; min-height: 48px; padding: 0 20px var(--px); font-size: 20px; }
+.ribbon nav a:hover { background: #ffe3a6; }
+.ribbon nav a[aria-current] { background: var(--hide); color: var(--cream); }
+.ribbon nav a[aria-current]:focus-visible { outline-color: var(--cream); }
+
+main { flex: 1; display: flex; flex-direction: column; }
+
+/* Game */
+.game, .studio { scroll-margin-top: 120px; } /* clears the sticky ribbon */
+.game {
+  padding: 24px var(--gutter) 56px;
+  background: var(--night) url(img/sky.png) repeat-x 0 0 / calc(4 * var(--px)) 100%;
+  image-rendering: pixelated;
+}
+.game > * {
+  /* as wide as the window allows while the whole 16:9 screen stays in view */
+  max-width: clamp(480px, (100vh - 220px) * 16 / 9, 1200px);
+  margin-inline: auto;
+}
+.screen {
+  aspect-ratio: 16 / 9;
+  background: #0d0716;
+  /* stepped pixel corners */
+  box-shadow:
+    0 calc(-2 * var(--px)) 0 0 var(--tan), 0 calc(2 * var(--px)) 0 0 var(--tan-shadow),
+    calc(-2 * var(--px)) 0 0 0 var(--tan), calc(2 * var(--px)) 0 0 0 var(--tan-shadow),
+    0 0 0 var(--px) var(--outline);
+}
+.screen > * { display: block; width: 100%; height: 100%; border: 0; }
+.caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 24px; }
+.caption h1 { font-size: clamp(30px, 4vw, 40px); }
+
+/* Studio */
+.studio {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 384px) minmax(0, 620px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: 56px var(--gutter);
+  background: var(--ground);
+  border-top: var(--px) solid #2b1840;
+}
+.studio img { display: block; width: 100%; height: auto; border: var(--px) solid var(--tan); }
+.studio h2 { font-size: 22px; color: var(--tan); margin-bottom: 8px; }
+.mission { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; margin-bottom: 36px; }
+.placeholder { padding: 16px 20px; border: var(--px) dashed var(--coral); }
+
+footer { padding: 20px var(--gutter); background: var(--night); font-size: 15px; text-align: center; }
+
+@media (max-width: 760px) {
+  .ribbon { flex-direction: column; padding-inline: 0; }
+  .brand { padding: 8px 16px 4px; font-size: 22px; }
+  .brand img { width: 40px; height: 40px; }
+  .ribbon nav a { padding-inline: 16px; }
+  .game { padding-bottom: 40px; }
+  .studio { grid-template-columns: minmax(0, 1fr); padding-block: 40px; }
+  .studio img { max-width: 320px; }
+}
