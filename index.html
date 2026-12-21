@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalant Garaf Studios</title>
+<meta name="claude:search" content="Home page of Chalant Garaf Studios, a retro strategy game studio. A ribbon at the top switches between the Goblins Never Die! demo frame and the About page, with the studio mission and developer bio at the bottom. Pixel-art dusk sky with a giraffe portrait in sunglasses.">
+<meta name="description" content="A studio specializing in retro strategy games in retro and pixel art styles.">
+<meta name="theme-color" content="#160f2b">
+<link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+<link rel="preload" href="assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="ribbon">
+  <a class="brand" href="#goblins-never-die">
+    <img src="assets/img/icon.svg" alt="" width="48" height="48">
+    <span>Chalant Garaf Studios</span>
+  </a>
+  <!-- To add a game: add a link here, and a matching <section class="game" id="..."> in <main>. -->
+  <nav aria-label="Games and studio">
+    <a href="#goblins-never-die">Goblins Never Die!</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="game" id="goblins-never-die" aria-labelledby="goblins-title">
+    <div class="caption">
+      <h1 id="goblins-title">Goblins Never Die!</h1>
+      <p>The demo isn’t ready yet. You’ll be able to play it right here.</p>
+    </div>
+    <div class="screen">
+      <!-- Goblins Never Die! demo goes here. An <iframe> or <canvas> fills the 16:9 frame:
+           <iframe src="games/goblins-never-die/index.html" title="Goblins Never Die! demo" allow="fullscreen; gamepad"></iframe> -->
+    </div>
+  </section>
+
+  <section class="studio" id="about" aria-label="About the studio">
+    <img src="assets/img/portrait.svg" width="512" height="512"
+         alt="Pixel-art giraffe looking at you over a pair of sunglasses">
+    <div>
+      <h2>Studio mission</h2>
+      <p class="mission">Chalant Garaf Studios is a studio specializing in retro strategy games in retro and pixel art styles.</p>
+      <h2>About the developer</h2>
+      <!-- Placeholder: replace this paragraph with the developer bio and drop the class. -->
+      <p class="placeholder">Developer bio goes here.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Chalant Garaf Studios</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
